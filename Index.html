@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee House</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4eee7;
+    color: #38251d;
+}
+
+header {
+    background: #38251d;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #d9a675;
+}
+
+button {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#openCart {
+    background: #c58b55;
+    color: white;
+    border: 0;
+    padding: 11px 16px;
+    border-radius: 7px;
+}
+
+.hero {
+    min-height: 440px;
+    background:
+      linear-gradient(90deg, rgba(25,15,10,.85), rgba(25,15,10,.2)),
+      url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1600")
+      center/cover;
+    display: flex;
+    align-items: center;
+    padding: 50px 9%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 540px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.main-button {
+    background: #c58b55;
+    color: white;
+    border: 0;
+    padding: 14px 24px;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.main-button:hover {
+    background: #a66d3d;
+}
+
+/* MENU BACKGROUND */
+
+.menu-section {
+    padding: 60px 7%;
+    text-align: center;
+    background:
+      linear-gradient(rgba(45,25,15,.78), rgba(45,25,15,.78)),
+      url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600")
+      center/cover fixed;
+    color: white;
+}
+
+.menu-section h2,
+.about h2,
+.contact h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+}
+
+.menu-subtitle {
+    color: #ead6c2;
+    font-size: 17px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 23px;
+    max-width: 1150px;
+    margin: 35px auto 0;
+}
+
+.drink {
+    background: #fffaf5;
+    color: #38251d;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0005;
+    padding-bottom: 20px;
+    transition: transform .2s;
+}
+
+.drink:hover {
+    transform: translateY(-5px);
+}
+
+.drink img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.drink h3 {
+    margin: 15px 5px 8px;
+}
+
+.drink p {
+    color: #98765d;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.drink button {
+    background: #765039;
+    color: white;
+    border: 0;
+    padding: 11px 20px;
+    border-radius: 6px;
+}
+
+.drink button:hover {
+    background: #4a3022;
+}
+
+.about {
+    padding: 65px 8%;
+    text-align: center;
+    background: #e7d8c8;
+    line-height: 1.8;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 17px;
+}
+
+.contact {
+    padding: 55px 7%;
+    text-align: center;
+    background: #f4eee7;
+}
+
+.contact p {
+    line-height: 1.8;
+}
+
+footer {
+    background: #38251d;
+    color: white;
+    padding: 28px;
+    text-align: center;
+}
+
+/* CART */
+
+#cart {
+    display: none;
+    position: fixed;
+    top: 85px;
+    right: 18px;
+    width: 350px;
+    max-width: calc(100% - 36px);
+    max-height: 75vh;
+    overflow-y: auto;
+    background: white;
+    color: #38251d;
+    padding: 20px;
+    border-radius: 12px;
+    z-index: 20;
+    box-shadow: 0 5px 25px #0005;
+}
+
+#closeCart {
+    float: right;
+    background: #eee;
+    border: 0;
+    border-radius: 5px;
+    padding: 6px 10px;
+}
+
+.cartItem {
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cartItem button {
+    background: #c58b55;
+    color: white;
+    border: 0;
+    border-radius: 5px;
+    width: 30px;
+    height: 30px;
+    margin: 5px;
+}
+
+#total {
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 18px;
+}
+#checkout {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    background: #765039;
+    color: white;
+    border: 0;
+    padding: 13px;
+    border-radius: 7px;
+}
+
+/* ORDER FORM */
+
+#orderSection {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 30;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.order-box {
+    background: white;
+    width: 420px;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 13px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.order-box h2 {
+    margin-top: 0;
+}
+
+.order-box input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    border: 1px solid #cbb9a8;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.order-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.order-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: 0;
+    border-radius: 7px;
+}
+
+#submitOrder {
+    background: #765039;
+    color: white;
+}
+
+#cancelOrder {
+    background: #eee;
+    color: #38251d;
+}
+
+#success {
+    display: none;
+    background: #e5f3e4;
+    color: #285b2b;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .menu-section {
+        background-attachment: scroll;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☕ Coffee House</div>
+
+    <nav>
+        <a href="#menu">Меню</a>
+        <a href="#about">Про нас</a>
+        <a href="#contact">Контакти</a>
+        <button id="openCart">
+            🛒 Кошик (<span id="count">0</span>)
+        </button>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Кава, яка надихає</h1>
+        <p>Свіжа кава, затишна атмосфера та улюблені смаки щодня.</p>
+        <button class="main-button"
+        onclick="document.getElementById('menu').scrollIntoView()">
+            Переглянути меню
+        </button>
+    </div>
+</div>
+
+<section class="menu-section" id="menu">
+    <h2>Наше меню ☕</h2>
+    <p class="menu-subtitle">Обирай свій улюблений напій!</p>
+
+    <div class="menu" id="menuList"></div>
+</section>
+
+<section class="about" id="about">
+    <h2>Про нас</h2>
+    <p>
+        Coffee House — це місце, де кожна чашка кави
+        створює гарний настрій. Ми любимо якісну каву,
+        приємну атмосферу та щасливих гостей.
+        Завітай до нас і знайди свій улюблений смак!
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Контакти</h2>
+    <p>
+        ☎ Телефон: +380 00 000 00 00<br>
+        📍 Адреса: Київ, Україна<br>
+        🕒 Графік: щодня 09:00–21:00
+    </p>
+</section>
+
+<footer>
+    © 2027 Coffee House. Усі права захищені.
+</footer>
+
+<!-- CART -->
+
+<div id="cart">
+    <button id="closeCart">✕</button>
+    <h2>🛒 Ваш кошик</h2>
+    <div id="cartItems">Кошик порожній</div>
+    <div id="total">Разом: 0 грн</div>
+    <button id="checkout">Оформити замовлення</button>
+</div>
+
+<!-- ORDER FORM -->
+
+<div id="orderSection">
+    <div class="order-box">
+        <h2>Оформлення замовлення</h2>
+
+        <div id="orderSummary"></div>
+
+        <form id="orderForm">
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Ваше ім'я"
+                required
+                minlength="2"
+            >
+
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Ваш номер телефону"
+                required
+            >
+
+            <div class="order-buttons">
+                <button type="submit" id="submitOrder">
+                    Підтвердити
+                </button>
+
+                <button type="button" id="cancelOrder">
+                    Скасувати
+                </button>
+            </div>
+        </form>
+        <div id="success">
+            ✅ Замовлення оформлено!
+            Це демонстраційний сайт: замовлення нікуди не відправляється.
+        </div>
+    </div>
+</div>
+
+<script>
+const drinks = [
+    {
+        name: "Еспресо",
+        price: 45,
+        image: "https://cdn.cook.stbm.it/thumbnails/contents/579/caffe_espressi.jpeg"
+    },
+    {
+        name: "Американо",
+        price: 50,
+        image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500"
+    },
+    {
+        name: "Капучино",
+        price: 65,
+        image: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=500"
+    },
+    {
+        name: "Лате",
+        price: 70,
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500"
+    },
+    {
+        name: "Мокачино",
+        price: 75,
+        image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=500"
+    },
+    {
+        name: "Гарячий шоколад",
+        price: 70,
+        image: "https://images.unsplash.com/photo-1542990253-0b8be7ec7f9e?w=500"
+    },
+    {
+        name: "Флет Вайт",
+        price: 80,
+        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500"
+    },
+    {
+        name: "Раф кава",
+        price: 85,
+        image: "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500"
+    }
+];
+
+const cart = {};
+
+const menuList = document.getElementById("menuList");
+const cartBox = document.getElementById("cart");
+const cartItems = document.getElementById("cartItems");
+const countElement = document.getElementById("count");
+const totalElement = document.getElementById("total");
+const orderSection = document.getElementById("orderSection");
+
+function showMenu() {
+    menuList.innerHTML = "";
+
+    drinks.forEach((drink, index) => {
+        const card = document.createElement("div");
+        card.className = "drink";
+
+        const img = document.createElement("img");
+        img.src = drink.image;
+        img.alt = drink.name;
+        img.loading = "lazy";
+
+        img.onerror = function() {
+            this.style.display = "none";
+            const fallback = document.createElement("div");
+            fallback.style.cssText =
+                "height:180px;display:flex;align-items:center;" +
+                "justify-content:center;font-size:65px;" +
+                "background:linear-gradient(135deg,#ead5bf,#9b6847)";
+            fallback.textContent = "☕";
+            this.parentElement.insertBefore(fallback, this);
+        };
+
+        const title = document.createElement("h3");
+        title.textContent = drink.name;
+
+        const price = document.createElement("p");
+        price.textContent = drink.price + " грн";
+
+        const button = document.createElement("button");
+        button.textContent = "Додати в кошик";
+        button.onclick = () => addToCart(index);
+
+        card.append(img, title, price, button);
+        menuList.appendChild(card);
+    });
+}
+
+function addToCart(index) {
+    if (!cart[index]) {
+        cart[index] = 0;
+    }
+
+    cart[index]++;
+    updateCart();
+}
+
+function changeQuantity(index, change) {
+    cart[index] += change;
+
+    if (cart[index] <= 0) {
+        delete cart[index];
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    Object.keys(cart).forEach(key => {
+        const index = Number(key);
+        const quantity = cart[index];
+        const drink = drinks[index];
+
+        total += drink.price * quantity;
+        count += quantity;
+
+        const item = document.createElement("div");
+        item.className = "cartItem";
+
+        const name = document.createElement("strong");
+        name.textContent = drink.name;
+
+        const info = document.createElement("div");
+        info.textContent =
+            drink.price + " грн × " + quantity +
+            " = " + drink.price * quantity + " грн";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.onclick = () => changeQuantity(index, -1);
+        const number = document.createElement("span");
+        number.textContent = quantity;
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.onclick = () => changeQuantity(index, 1);
+
+        item.append(name, info, minus, number, plus);
+        cartItems.appendChild(item);
+    });
+
+    if (count === 0) {
+        cartItems.textContent = "Кошик порожній";
+    }
+
+    countElement.textContent = count;
+    totalElement.textContent = "Разом: " + total + " грн";
+}
+
+document.getElementById("openCart").onclick = () => {
+    cartBox.style.display = "block";
+};
+
+document.getElementById("closeCart").onclick = () => {
+    cartBox.style.display = "none";
+};
+
+document.getElementById("checkout").onclick = () => {
+    if (Object.keys(cart).length === 0) {
+        alert("Спочатку додайте напої до кошика!");
+        return;
+    }
+
+    let summary = "<h3>Ваше замовлення:</h3>";
+    let total = 0;
+
+    Object.keys(cart).forEach(key => {
+        const drink = drinks[Number(key)];
+        const quantity = cart[key];
+        const sum = drink.price * quantity;
+        total += sum;
+
+        summary += "<p>" + drink.name + " × " +
+            quantity + " — " + sum + " грн</p>";
+    });
+
+    summary += "<strong>Разом: " + total + " грн</strong>";
+
+    document.getElementById("orderSummary").innerHTML = summary;
+    document.getElementById("success").style.display = "none";
+    document.getElementById("orderForm").style.display = "block";
+
+    orderSection.style.display = "flex";
+    cartBox.style.display = "none";
+};
+
+document.getElementById("cancelOrder").onclick = () => {
+    orderSection.style.display = "none";
+};
+
+document.getElementById("orderForm").onsubmit = function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+
+    if (name.length < 2 || phone.length < 5) {
+        alert("Перевірте ім'я та номер телефону.");
+        return;
+    }
+
+    document.getElementById("success").style.display = "block";
+    document.getElementById("orderForm").style.display = "none";
+
+    Object.keys(cart).forEach(key => delete cart[key]);
+    updateCart();
+};
+
+showMenu();
+updateCart();
+</script>
+
+</body>
+</html>
